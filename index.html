@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LifeLink | Smart Blood Donation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">✚</span><div><strong>LifeLink</strong><small>Smart Blood Network</small></div></div>
+    <nav>
+      <button class="nav-link active" data-section="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-link" data-section="donors">♙ <span>Donors</span></button>
+      <button class="nav-link" data-section="emergency">✚ <span>Emergency Request</span></button>
+      <button class="nav-link" data-section="analytics">▥ <span>Analytics</span></button>
+    </nav>
+    <div class="sidebar-note"><span class="pulse"></span> Prototype mode<br><small>Data is saved in this browser</small></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">HEALTHCARE AUTOMATION</p><h1 id="page-title">Dashboard</h1></div>
+      <div class="top-actions"><span class="status"><i></i> System ready</span><span class="avatar">LL</span></div>
+    </header>
+
+    <section id="dashboard" class="page-section active">
+      <div class="welcome"><div><p class="eyebrow light">EVERY DONOR COUNTS</p><h2>Connecting people.<br>Saving lives.</h2><p>Find eligible blood donors near an emergency location.</p></div><div class="welcome-symbol">♥</div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon red">♙</span><p>Total donors</p><strong id="total-donors">0</strong><small>Registered in this prototype</small></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><p>Eligible donors</p><strong id="eligible-donors">0</strong><small>90-day rule applied</small></article>
+        <article class="stat-card"><span class="stat-icon orange">✚</span><p>Emergency requests</p><strong id="total-requests">0</strong><small>Requests created</small></article>
+        <article class="stat-card"><span class="stat-icon blue">◎</span><p>Blood groups</p><strong id="blood-groups">0</strong><small>Groups represented</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-heading"><div><h3>Quick actions</h3><p>Start with one of these actions</p></div></div><div class="quick-actions"><button class="action-card" data-go="donors"><b class="action-symbol">＋</b><span><strong>Register a donor</strong><small>Add a new donor to the network</small></span><b>→</b></button><button class="action-card" data-go="emergency"><b class="action-symbol">♥</b><span><strong>Find blood donors</strong><small>Create a nearby donor search</small></span><b>→</b></button></div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>How matching works</h3><p>Automated donor screening</p></div></div><ol class="steps"><li><b>01</b><span>Check blood group compatibility</span></li><li><b>02</b><span>Exclude donors within 90 days of donation</span></li><li><b>03</b><span>Calculate distance using Haversine formula</span></li><li><b>04</b><span>Show matches within selected radius</span></li></ol></article>
+      </div>
+      <div class="panel recent-panel"><div class="panel-heading"><div><h3>Recently registered donors</h3><p>Latest donor records</p></div><button class="text-button" data-go="donors">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Donor</th><th>Blood group</th><th>Phone</th><th>Eligibility</th></tr></thead><tbody id="recent-donors"></tbody></table></div></div>
+    </section>
+
+    <section id="donors" class="page-section">
+      <div class="section-intro"><div><h2>Donor management</h2><p>Register donors and check their 90-day donation eligibility.</p></div><span class="tag">90-day eligibility rule</span></div>
+      <div class="content-grid donors-grid">
+        <article class="panel"><div class="panel-heading"><div><h3>Register new donor</h3><p>Enter donor details below</p></div></div>
+          <form id="donor-form" class="form-grid">
+            <label>Full name<input name="name" required placeholder="e.g. Rahul Sharma"></label>
+            <label>Phone number<input name="phone" required inputmode="tel" pattern="[0-9+() -]{8,18}" placeholder="10-digit mobile number"></label>
+            <label>Blood group<select name="bloodGroup" required><option value="">Select blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+            <label>Last donation date<input name="lastDonation" type="date" required></label>
+            <label class="full">Location / address<input name="location" placeholder="e.g. VIT Pune, Bibwewadi" required></label>
+            <div class="coordinate-row full"><label>Latitude<input name="lat" type="number" step="any" placeholder="18.4575" required></label><label>Longitude<input name="lng" type="number" step="any" placeholder="73.8508" required></label><button type="button" class="secondary-button" id="get-donor-location">◎ Use my location</button></div>
+            <p class="form-hint full">Location coordinates are used to calculate distance. Allow location permission or enter coordinates manually.</p>
+            <button class="primary-button full" type="submit">＋ Register donor</button>
+          </form>
+        </article>
+        <article class="panel"><div class="panel-heading"><div><h3>Eligibility rules</h3><p>Prototype screening logic</p></div></div><div class="rule-card"><span class="rule-check">✓</span><div><strong>90-day cooldown</strong><p>A donor is marked eligible when at least 90 days have passed since their last donation.</p></div></div><div class="rule-card"><span class="rule-check">✓</span><div><strong>Blood group matching</strong><p>Compatible blood groups are filtered before nearby donor results are displayed.</p></div></div><div class="warning-note">This is an academic prototype, not a medical eligibility decision. Actual donation eligibility must be confirmed by qualified blood-bank staff.</div></article>
+      </div>
+      <article class="panel"><div class="panel-heading"><div><h3>Registered donors</h3><p id="donor-count-label">0 donor records</p></div><input id="donor-search" class="search-input" placeholder="Search name or blood group..."></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Blood group</th><th>Phone</th><th>Last donation</th><th>Eligibility</th><th>Location</th><th></th></tr></thead><tbody id="donor-table"></tbody></table></div></article>
+    </section>
+
+    <section id="emergency" class="page-section">
+      <div class="section-intro"><div><h2>Emergency donor search</h2><p>Find compatible, eligible donors near a hospital location.</p></div><span class="tag urgent-tag">Emergency matching</span></div>
+      <div class="content-grid emergency-grid">
+        <article class="panel"><div class="panel-heading"><div><h3>Request blood</h3><p>Enter patient and hospital details</p></div></div>
+          <form id="request-form" class="form-grid">
+            <label>Patient / requester name<input name="patient" required placeholder="Patient name"></label>
+            <label>Contact number<input name="contact" required inputmode="tel" placeholder="Contact number"></label>
+            <label>Required blood group<select name="bloodGroup" required><option value="">Select blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+            <label>Search radius<select name="radius"><option value="5">5 km</option><option value="10" selected>10 km</option></select></label>
+            <label class="full">Hospital name / location<input name="hospital" required placeholder="Hospital name and address"></label>
+            <div class="coordinate-row full"><label>Hospital latitude<input name="lat" type="number" step="any" required placeholder="18.4575"></label><label>Hospital longitude<input name="lng" type="number" step="any" required placeholder="73.8508"></label><button type="button" class="secondary-button" id="get-hospital-location">◎ Use my location</button></div>
+            <button class="primary-button full" type="submit">⌕ Find nearby donors</button>
+          </form>
+        </article>
+        <article class="panel"><div class="panel-heading"><div><h3>Matching process</h3><p>Filters applied to each request</p></div></div><div class="match-visual"><div class="match-circle">5–10<small>KM radius</small></div><div><strong>Location-based search</strong><p>Donor distance is calculated from the hospital coordinates using the Haversine Formula.</p></div></div><div class="match-visual"><div class="match-circle small-circle">90<small>DAYS</small></div><div><strong>Eligibility filter</strong><p>Donors who donated within the last 90 days are excluded from the match list.</p></div></div><div class="warning-note">For real deployment, verify donor consent, medical eligibility, privacy, and blood-bank availability before contacting anyone.</div></article>
+      </div>
+      <article id="results-panel" class="panel results-panel" hidden><div class="panel-heading"><div><h3>Matching donors</h3><p id="results-summary">Search results</p></div><span class="tag" id="match-count">0 matches</span></div><div class="table-wrap"><table><thead><tr><th>Donor</th><th>Blood group</th><th>Distance</th><th>Eligibility</th><th>Contact</th><th>WhatsApp</th><th>Map</th></tr></thead><tbody id="match-table"></tbody></table></div><p class="form-hint">WhatsApp button opens a pre-filled message. It does not send automatically.</p></article>
+    </section>
+
+    <section id="analytics" class="page-section">
+      <div class="section-intro"><div><h2>Analytics dashboard</h2><p>Overview of donor availability and blood group distribution.</p></div><span class="tag">Live from browser data</span></div>
+      <div class="stats-grid analytics-stats"><article class="stat-card"><p>Eligible donors</p><strong id="analytics-eligible">0</strong><small>Currently eligible</small></article><article class="stat-card"><p>Not yet eligible</p><strong id="analytics-ineligible">0</strong><small>Within 90-day cooldown</small></article><article class="stat-card"><p>Total requests</p><strong id="analytics-requests">0</strong><small>Emergency searches</small></article></div>
+      <article class="panel"><div class="panel-heading"><div><h3>Donors by blood group</h3><p>Registered donor distribution</p></div></div><div id="blood-chart" class="bar-chart"></div></article>
+      <article class="panel"><div class="panel-heading"><div><h3>Recent emergency requests</h3><p>Request history stored in this browser</p></div></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Blood group</th><th>Hospital</th><th>Radius</th><th>Date</th><th>Matches</th></tr></thead><tbody id="request-table"></tbody></table></div></article>
+    </section>
+    <footer>LifeLink academic prototype · Verify all medical decisions with authorized healthcare professionals.</footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
